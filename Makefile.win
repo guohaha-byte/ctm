@@ -1,0 +1,47 @@
+# Project: atm
+# Makefile created by Dev-C++ 6.7.5
+
+CPP      = g++.exe -D__DEBUG__
+CC       = gcc.exe -D__DEBUG__
+WINDRES  = windres.exe
+OBJ      = 宏常量.o atm_core.o account.o atm.ops.o transaction.o file_io.o main.o
+LINKOBJ  = 宏常量.o atm_core.o account.o atm.ops.o transaction.o file_io.o main.o
+LIBS     = -L"d:/devc++/dev-cpp/mingw32/lib/gcc/mingw32/9.2.0/" -L"d:/devc++/dev-cpp/mingw32/lib/gcc/" -L"d:/devc++/dev-cpp/mingw32/mingw32/lib/" -L"d:/devc++/dev-cpp/mingw32/lib/" -L"D:/DevC++/Dev-Cpp/MinGW32/lib" -L"D:/DevC++/Dev-Cpp/MinGW32/mingw32/lib" -g3 -static
+INCS     = -I"d:/devc++/dev-cpp/mingw32/lib/gcc/mingw32/9.2.0/include" -I"d:/devc++/dev-cpp/mingw32/include" -I"d:/devc++/dev-cpp/mingw32/lib/gcc/mingw32/9.2.0/include-fixed"
+CXXINCS  = -I"d:/devc++/dev-cpp/mingw32/lib/gcc/mingw32/9.2.0/include/c++" -I"d:/devc++/dev-cpp/mingw32/lib/gcc/mingw32/9.2.0/include/c++/mingw32" -I"d:/devc++/dev-cpp/mingw32/lib/gcc/mingw32/9.2.0/include/c++/backward" -I"d:/devc++/dev-cpp/mingw32/lib/gcc/mingw32/9.2.0/include" -I"d:/devc++/dev-cpp/mingw32/include" -I"d:/devc++/dev-cpp/mingw32/lib/gcc/mingw32/9.2.0/include-fixed"
+BIN      = atm.exe
+CXXFLAGS = $(CXXINCS) -Wall -Wextra -g3
+ENCODINGS = -finput-charset=utf-8 -fexec-charset=gbk
+CFLAGS   = $(INCS) -Wall -Wextra -g3
+RM       = del /q /f
+
+.PHONY: all all-before all-after clean clean-custom
+
+all: all-before $(BIN) all-after
+
+clean: clean-custom
+	${RM} $(OBJ) $(BIN)
+
+$(BIN): $(OBJ)
+	$(CC) $(LINKOBJ) -o "$(BIN)" $(LIBS)
+
+宏常量.o: 宏常量.c
+	$(CC) -c 宏常量.c -o 宏常量.o $(CFLAGS) 
+
+atm_core.o: atm_core.c atm_config.h atm_core.h atm_macros.h atm_structs.h atm_utils.h
+	$(CC) -c atm_core.c -o atm_core.o $(CFLAGS) 
+
+account.o: account.c account.h atm_config.h atm_core.h atm_macros.h atm_structs.h atm_utils.h
+	$(CC) -c account.c -o account.o $(CFLAGS) 
+
+atm.ops.o: atm.ops.c account.h atm_config.h atm_core.h atm_macros.h atm_ops.h atm_structs.h atm_utils.h
+	$(CC) -c atm.ops.c -o atm.ops.o $(CFLAGS) 
+
+transaction.o: transaction.c account.h atm_config.h atm_core.h atm_macros.h atm_ops.h atm_structs.h atm_utils.h transaction.h
+	$(CC) -c transaction.c -o transaction.o $(CFLAGS) 
+
+file_io.o: file_io.c atm_config.h atm_core.h atm_macros.h atm_structs.h atm_utils.h file_io.h
+	$(CC) -c file_io.c -o file_io.o $(CFLAGS) 
+
+main.o: main.c account.h atm_config.h atm_core.h atm_macros.h atm_ops.h atm_structs.h atm_utils.h file_io.h transaction.h
+	$(CC) -c main.c -o main.o $(CFLAGS) 
